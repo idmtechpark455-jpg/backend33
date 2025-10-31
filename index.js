@@ -18,43 +18,43 @@ let signup =mongoose.model("signup",{
     Gender:String
 })
 
-// app.post("/home",async(req,res)=>{
-//     // let {Name,Age,Gender}=req.body
-//     let data = new signup(req.body)
-//     await data.save()
-//     res.json({msg:"data saved",data})
-// })
+app.post("/home",async(req,res)=>{
+    // let {Name,Age,Gender}=req.body
+    let data = new signup(req.body)
+    await data.save()
+    res.json({msg:"data saved",data})
+})
 
-// app.get("/",async(req,res)=>{
-//     // let data = await signup.findOne({Name:"Rishi"})
-//     let data = await  signup.find()
-//     res.json({msg:"Data get successfull",data})
-// })
-// app.delete("/del/:id",async(req,res)=>{
-//     let {id} = req.params
-//     let data = await signup.findByIdAndDelete(id)
-//     res.json({msg:"data deleted okay",data})
-// })
+app.get("/",async(req,res)=>{
+    // let data = await signup.findOne({Name:"Rishi"})
+    let data = await  signup.find()
+    res.json({msg:"Data get successfull",data})
+})
+app.delete("/del/:id",async(req,res)=>{
+    let {id} = req.params
+    let data = await signup.findByIdAndDelete(id)
+    res.json({msg:"data deleted okay",data})
+})
 
-// app.put("/update/:id",async(req,res)=>{
-//     let {id}=req.params
-//     let data = await signup.findByIdAndUpdate(id)
-//     data.Name=req.body.Name
-//     data.Age=req.body.Age
-//     data.save()
-//     res.json({msg:"data updated successfull",data})
-// })
+app.put("/update/:id",async(req,res)=>{
+    let {id}=req.params
+    let data = await signup.findByIdAndUpdate(id)
+    data.Name=req.body.Name
+    data.Age=req.body.Age
+    data.save()
+    res.json({msg:"data updated successfull",data})
+})
 
 
-// let fornt = mongoose.model("fornt",{
-//     Name:String
-// })
+let fornt = mongoose.model("fornt",{
+    Name:String
+})
 
-// app.post("/main",async(req,res)=>{
-//     let data = new fornt(req.body)
-//     await data.save()
-//     res.json({msg:"data saved",data})
-// })
+app.post("/main",async(req,res)=>{
+    let data = new fornt(req.body)
+    await data.save()
+    res.json({msg:"data saved",data})
+})
 
 
 let signup2 =new mongoose.model("newsign",{
