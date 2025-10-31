@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<style>
+    body {
+        background: linear-gradient(90deg, rgba(32, 29, 33, 0.98) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+    }
+
+    h1 {
+        color: blanchedalmond;
+    }
+
+    label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 6px;
+        color: rgb(251, 212, 154);
+        font-size: 15px;
+    }
+
+    form {
+        max-width: 400px;
+        text-align: center;
+        margin: 40px auto;
+        padding: 24px 32px 32px 32px;
+        background: rgba(34, 34, 8, 0.933);
+        border-radius: 10px;
+    }
+
+    button {
+        background-color: blanchedalmond;
+        border-radius: 40px;
+        width: 100px;
+        font-size: larger;
+    }
+
+    button:hover {
+        background-color: aqua;
+        color: rgb(142, 127, 255);
+    }
+</style>
+
+<body>
+    <form id="input-form">
+        <h1>Register</h1>
+        <label for="name">NAME</label>
+        <input id="name" type="text"><br>
+        <label for="email">EMAIL</label>
+        <input id="email" type="text"><br>
+        <label for="phno">PHONE NUMBER</label>
+        <input id="phno" type="tel"><br>
+        <label for="pass">PASSWORD</label>
+        <input id="pass" type="password"><br>
+        <label for="cpass">CONFIRM PASSWORD</label>
+        <input id="cpass" type="password"><br><br><br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+
+</html>
+<script>
+    let form = document.getElementById("input-form")
+    form.addEventListener("submit", (e) => {
+        e.preventDefault()
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let phone = document.getElementById("phno").value;
+        let pass = document.getElementById("pass").value;
+        let cpass = document.getElementById("cpass").value;
+        let emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+        let phoneRegex = /^\d{10}$/;
+        let passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+        if(name.length >= 3){
+            console.log(name)
+        }
+        else{
+            alert("Enter the name correctly")
+            return
+        }
+        if(emailRegex.test(email)){
+            console.log(email)
+        }
+        else{
+            alert("Enter the Email Correctly")
+            return
+        }
+        if(phoneRegex.test(phone)){
+            console.log();
+        }
+        else{
+            alert("Enter the Number Correctly")
+            return
+        }
+        if(passwordRegex.test(pass)){
+            console.log(pass)
+        }
+        else{
+            alert("Enter the email correctly")
+            return
+        }
+        if(cpass === pass){
+            console.log(cpass)
+        }
+        else{
+            alert("ENTER THE CONFRIM PASSWORD CORRECTLY")
+            return
+        }
+
+        let payload = {Name:name,Email:email,Phone:phone,Password:pass}
+
+        axios.post("http://localhost:2000/main",payload).then((res)=>{
+            console.log(res)
+        }).catch((err)=>{
+            console.log(err)
+        })
+
+        alert("Form submitted")
+    })
+</script>
