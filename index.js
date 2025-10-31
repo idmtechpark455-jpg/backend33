@@ -19,7 +19,7 @@ let signup =mongoose.model("signup",{
 })
 
 app.post("/home",async(req,res)=>{
-    // let {Name,Age,Gender}=req.body
+    let {Name,Age,Gender}=req.body
     let data = new signup(req.body)
     await data.save()
     res.json({msg:"data saved",data})
