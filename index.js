@@ -1,96 +1,49 @@
 let express = require("express")
-let app = express();
-let port = 2005;
+let app = express()
 let mongoose = require("mongoose")
-let cors = require("cors")
-let bcyprt = require("bcrypt")
 let body = require("body-parser")
-
-app.use(express.json())
+app.use(body.json())
+let port = 2005
+let cors = require("cors")
 app.use(cors())
 
-mongoose.connect("mongodb+srv://idm:root@cluster0.lj3ph6g.mongodb.net/Idm?retryWrites=true&w=majority&appName=Cluster0").then(()=>{
-    console.log("Db connected")
-})
-let signup =mongoose.model("signup",{
-    Name:String,
-    Age:Number,
-    Gender:String
+mongoose.connect("mongodb+srv://idm:root@cluster0.lj3ph6g.mongodb.net/bhaarath?appName=Cluster0").then(()=>{
+    console.log("db connected")
 })
 
-app.post("/home",async(req,res)=>{
-    let {Name,Age,Gender}=req.body
-    let data = new signup(req.body)
-    await data.save()
-    res.json({msg:"data saved",data})
-})
-
-app.get("/",async(req,res)=>{
-    // let data = await signup.findOne({Name:"Rishi"})
-    let data = await  signup.find()
-    res.json({msg:"Data get successfull",data})
-})
-app.delete("/del/:id",async(req,res)=>{
-    let {id} = req.params
-    let data = await signup.findByIdAndDelete(id)
-    res.json({msg:"data deleted okay",data})
-})
-
-app.put("/update/:id",async(req,res)=>{
-    let {id}=req.params
-    let data = await signup.findByIdAndUpdate(id)
-    data.Name=req.body.Name
-    data.Age=req.body.Age
-    data.save()
-    res.json({msg:"data updated successfull",data})
-})
-
-
-let fornt = mongoose.model("fornt",{
-    Name:String
-})
-
-app.post("/main",async(req,res)=>{
-    let data = new fornt(req.body)
-    await data.save()
-    res.json({msg:"data saved",data})
-})
-
-
-let signup2 =new mongoose.model("newsign",{
+let signup = mongoose.model("Signup",{
     Name:String,
     Email:String,
-    Password:String
+    Password:String,
+    Age:Number
 })
 
-app.post("/",async(req,res)=>{
-    let {Name,Email,Password}=req.body
-    let user = await signup2.findOne({Email})
-    if(user){
-        res.json({msg:"user Email already exits"})
-    }
-    else{
-        let hashed = await bcyprt.hash(Password,10)
-        let data = new signup2({Name,Email,Password:hashed})
-        await data.save()
-        res.json({msg:"data post successfull",data})
-    }
+app.post("/signup",async(req,res)=>{
+    let {Name,Email,Password,Age} = req.body
+    let data = new signup({Name,Email,Password,Age})
+    await data.save()
+    res.json({msg:"data saved crt",data})
 })
 
-app.post("/get",async(req,res)=>{
-    let {Email,Password}=req.body
-    let user = await signup2.findOne({Email})
-    if(user){
-        let compared = await bcyprt.compare(Password,user.Password)
-        if(compared){
-            res.json({Msg:"login user successfully"})
-        }else{
-            res.json({msg:"wrong password user"})
-        }
-    }else{
-        res.json({msg:"no user email found"})
-    }
+app.get("/get",async(req,res)=>{
+    let data = await signup.find()
+    res.json({msg:"data get successfully",data})
 })
+
+app.put("/puts/:id",async(req,res)=>{
+    let {id} = req.params
+    let data = await signup.findByIdAndUpdate(id)
+    data.Name = req.body.Name
+    await data.save()
+    res.json({msg:"data updated successfully",data})
+})
+
+app.delete("/del/:id",async(req,res)=>{
+    let {id}=req.params
+    let data = await signup.findByIdAndDelete(id)
+    res.json({msg:"data deleted",data})
+})
+
 app.listen(port,()=>{
-    console.log("Server running",port)
+    console.log("server running",port)
 })

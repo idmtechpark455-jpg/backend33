@@ -7,52 +7,40 @@
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </head>
 <body>
-    <form  id="form">
-        <input type="text" id="name" placeholder="Enter the Name">
+    <form id="form">
+        <input id="name" type="text" placeholder="Name">
         <br>
-        <input type="email" id="email" placeholder="Enter the Email">
+        <input id="email" type="email" placeholder="email">
         <br>
-        <input type="password" id="password" placeholder="Enter the Password">
+        <input type="password" id="password" placeholder="password">
         <br>
-        <input type="Confrim Password" id="conpassword" placeholder="Confrim Password">
+        <input type="number" id="age" placeholder="age"> 
         <br>
         <input type="submit">
     </form>
     <script>
+        let form = document.getElementById("form").addEventListener("submit",async(e)=>{
+            e.preventDefault()
+            let name = document.getElementById("name").value
+            let email = document.getElementById("email").value
+            let password = document.getElementById("password").value
+            let age = document.getElementById("age").value
+            let payload = {Name:name,Email:email,Password:password,Age:age}
+           await axios.post("http://localhost:2005/signup",payload).then((res)=>{
+                console.log(res.data.data)
+            }).catch((err)=>{
+                console.log(err)
+            })
+        })
 
-let form = document.getElementById("form")
-
-form.addEventListener("submit",(e)=>{
-    e.preventDefault()
-    let name = document.getElementById("name").value
-    let email = document.getElementById("email").value
-    let password = document.getElementById("password").value
-    let conpassword = document.getElementById("conpassword").value
-    let emailregex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-    let regexpassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
-
-    if(!(name.length>=3)){
-    alert("Enter the crt name")
-    }
-    if(!(emailregex.test(email))){
-        alert("Enter the crt email")
-    }
-    if(!(regexpassword.test(password))){
-        alert("Enter the crt password")
-    }
-    if(!(conpassword===password)){
-        alert("Enter the password crtly")
-    }
-
-    let payload = {Name:name,Email:email,Password:password}
-    axios.post("http://loaclhost:2005/",payload).then((res)=>{
-        console.log(res.data.data)
-    }).catch((err)=>{
-        console.log(err)
-    })
-
-    alert("Form Submitted Successfully!")
-})
+        function getting(){
+            axios.get("http://localhost:2005/get").then((res)=>{
+                console.log(res.data.data)
+            }).catch((err)=>{
+                console.log(err)
+            })
+        }
+        getting()
     </script>
 </body>
 </html>
